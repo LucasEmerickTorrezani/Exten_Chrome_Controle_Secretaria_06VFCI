@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Controle de Atendimentos — 06VFCI</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+
+    <header class="header">
+      <h1>Controle de Atendimentos</h1>
+      <p class="subtitulo">Secretaria da 06VFCI</p>
+      <p class="data-atual" id="dataAtual"></p>
+    </header>
+
+    <!-- Seção: Hoje -->
+    <section class="secao">
+      <h2 class="secao-titulo">Hoje</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <span class="card-label">Balcão Físico</span>
+          <div class="card-controls">
+            <button class="btn-decrement" data-tipo="balcaoFisico" title="Remover 1">−</button>
+            <span class="card-valor" id="val-balcaoFisico">0</span>
+            <button class="btn-increment" data-tipo="balcaoFisico" title="Adicionar 1">+</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Balcão Virtual</span>
+          <div class="card-controls">
+            <button class="btn-decrement" data-tipo="balcaoVirtual" title="Remover 1">−</button>
+            <span class="card-valor" id="val-balcaoVirtual">0</span>
+            <button class="btn-increment" data-tipo="balcaoVirtual" title="Adicionar 1">+</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Zoom</span>
+          <div class="card-controls">
+            <button class="btn-decrement" data-tipo="zoom" title="Remover 1">−</button>
+            <span class="card-valor" id="val-zoom">0</span>
+            <button class="btn-increment" data-tipo="zoom" title="Adicionar 1">+</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-label">Telefone</span>
+          <div class="card-controls">
+            <button class="btn-decrement" data-tipo="telefone" title="Remover 1">−</button>
+            <span class="card-valor" id="val-telefone">0</span>
+            <button class="btn-increment" data-tipo="telefone" title="Adicionar 1">+</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <span class="card-label">E-mail</span>
+          <div class="card-controls">
+            <button class="btn-decrement" data-tipo="email" title="Remover 1">−</button>
+            <span class="card-valor" id="val-email">0</span>
+            <button class="btn-increment" data-tipo="email" title="Adicionar 1">+</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="total-dia">
+        <span class="total-dia-label">Total do dia</span>
+        <span class="total-dia-valor" id="totalDia">0</span>
+      </div>
+
+      <div class="acoes">
+        <button class="btn-limpar" id="btnLimpar">Limpar dia atual</button>
+        <button class="btn-exportar" id="btnExportar">Exportar mês (CSV)</button>
+      </div>
+    </section>
+
+    <!-- Seção: Resumo Mensal -->
+    <section class="secao secao-mensal">
+      <h2 class="secao-titulo">Resumo do Mês — <span id="mesAno"></span></h2>
+
+      <table class="tabela-mensal">
+        <tbody>
+          <tr>
+            <td class="tabela-label">Balcão Físico</td>
+            <td class="tabela-valor" id="mes-balcaoFisico">0</td>
+          </tr>
+          <tr>
+            <td class="tabela-label">Balcão Virtual</td>
+            <td class="tabela-valor" id="mes-balcaoVirtual">0</td>
+          </tr>
+          <tr>
+            <td class="tabela-label">Zoom</td>
+            <td class="tabela-valor" id="mes-zoom">0</td>
+          </tr>
+          <tr>
+            <td class="tabela-label">Telefone</td>
+            <td class="tabela-valor" id="mes-telefone">0</td>
+          </tr>
+          <tr>
+            <td class="tabela-label">E-mail</td>
+            <td class="tabela-valor" id="mes-email">0</td>
+          </tr>
+          <tr class="tabela-total">
+            <td class="tabela-label">Total do mês</td>
+            <td class="tabela-valor" id="mes-total">0</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <footer class="footer">
+      <p>Dados salvos localmente · Nenhum dado é enviado para servidores</p>
+    </footer>
+
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,317 @@
+/* =====================================================
+   Controle de Atendimentos — 06VFCI
+   ===================================================== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #f0f4f8;
+  color: #2d3748;
+  width: 420px;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Header ─────────────────────────────────────────── */
+.header {
+  background: linear-gradient(135deg, #1a3a6b 0%, #2b6cb0 100%);
+  color: #ffffff;
+  padding: 16px 20px 14px;
+  text-align: center;
+}
+
+.header h1 {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  line-height: 1.3;
+}
+
+.subtitulo {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.8;
+  margin-top: 3px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+.data-atual {
+  font-size: 13px;
+  opacity: 0.9;
+  margin-top: 7px;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.15);
+  display: inline-block;
+  padding: 2px 12px;
+  border-radius: 20px;
+}
+
+/* ── Seções ──────────────────────────────────────────── */
+.secao {
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f0f4f8;
+}
+
+.secao-mensal {
+  background: #f7fafc;
+}
+
+.secao-titulo {
+  font-size: 11px;
+  font-weight: 700;
+  color: #1a3a6b;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+  padding-bottom: 7px;
+  border-bottom: 2px solid #bee3f8;
+}
+
+/* ── Cards de atendimento ────────────────────────────── */
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 9px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.15s;
+}
+
+.card:hover {
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.card-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: #4a5568;
+  min-width: 120px;
+  user-select: none;
+}
+
+.card-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-valor {
+  font-size: 22px;
+  font-weight: 800;
+  color: #1a3a6b;
+  min-width: 40px;
+  text-align: center;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── Botões +1 / −1 ──────────────────────────────────── */
+.btn-increment,
+.btn-decrement {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.15s, transform 0.1s, box-shadow 0.15s;
+  line-height: 1;
+  user-select: none;
+}
+
+.btn-increment {
+  background-color: #276749;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(39, 103, 73, 0.3);
+}
+
+.btn-increment:hover {
+  background-color: #22543d;
+  box-shadow: 0 3px 6px rgba(39, 103, 73, 0.35);
+}
+
+.btn-increment:active {
+  transform: scale(0.93);
+  box-shadow: none;
+}
+
+.btn-decrement {
+  background-color: #c53030;
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(197, 48, 48, 0.3);
+}
+
+.btn-decrement:hover {
+  background-color: #9b2c2c;
+  box-shadow: 0 3px 6px rgba(197, 48, 48, 0.35);
+}
+
+.btn-decrement:active {
+  transform: scale(0.93);
+  box-shadow: none;
+}
+
+/* ── Total do dia ────────────────────────────────────── */
+.total-dia {
+  background: linear-gradient(135deg, #1a3a6b 0%, #2b6cb0 100%);
+  color: #ffffff;
+  border-radius: 8px;
+  padding: 11px 18px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2px 8px rgba(26, 58, 107, 0.3);
+}
+
+.total-dia-label {
+  font-size: 13px;
+  font-weight: 600;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.total-dia-valor {
+  font-size: 28px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+/* ── Botões de ação ──────────────────────────────────── */
+.acoes {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.btn-limpar,
+.btn-exportar {
+  flex: 1;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s, transform 0.1s;
+  letter-spacing: 0.3px;
+  text-transform: uppercase;
+  user-select: none;
+}
+
+.btn-limpar {
+  background-color: #e53e3e;
+  color: #ffffff;
+}
+
+.btn-limpar:hover {
+  background-color: #c53030;
+}
+
+.btn-limpar:active {
+  transform: scale(0.97);
+}
+
+.btn-exportar {
+  background-color: #2b6cb0;
+  color: #ffffff;
+}
+
+.btn-exportar:hover {
+  background-color: #2c5282;
+}
+
+.btn-exportar:active {
+  transform: scale(0.97);
+}
+
+/* ── Tabela mensal ───────────────────────────────────── */
+.tabela-mensal {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.07);
+  border: 1px solid #e2e8f0;
+}
+
+.tabela-mensal tbody tr {
+  border-bottom: 1px solid #edf2f7;
+  transition: background-color 0.1s;
+}
+
+.tabela-mensal tbody tr:not(.tabela-total):hover {
+  background-color: #f7fafc;
+}
+
+.tabela-mensal tbody tr:last-child {
+  border-bottom: none;
+}
+
+.tabela-label {
+  padding: 9px 14px;
+  font-size: 13px;
+  color: #4a5568;
+  font-weight: 500;
+}
+
+.tabela-valor {
+  padding: 9px 14px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #1a3a6b;
+  text-align: right;
+  width: 60px;
+  font-variant-numeric: tabular-nums;
+}
+
+.tabela-total {
+  background-color: #ebf4ff;
+}
+
+.tabela-total .tabela-label {
+  font-weight: 700;
+  color: #1a3a6b;
+  font-size: 13px;
+}
+
+.tabela-total .tabela-valor {
+  font-size: 16px;
+  color: #1a3a6b;
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.footer {
+  text-align: center;
+  padding: 8px 16px 10px;
+  font-size: 10px;
+  color: #a0aec0;
+  background: #f0f4f8;
+  letter-spacing: 0.2px;
+}

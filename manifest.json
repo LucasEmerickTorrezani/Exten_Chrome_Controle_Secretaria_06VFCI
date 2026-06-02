@@ -1,0 +1,14 @@
+{
+  "manifest_version": 3,
+  "name": "Controle de Atendimentos — 06VFCI",
+  "version": "1.0.0",
+  "description": "Controle diário de atendimentos da Secretaria da 06VFCI. Dados salvos localmente.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Controle de Atendimentos — 06VFCI"
+  },
+  "permissions": [
+    "storage",
+    "downloads"
+  ]
+}
