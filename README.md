@@ -13,6 +13,7 @@ Permite registrar rapidamente, ao longo do dia, a quantidade de atendimentos rea
 - **Zoom**
 - **Telefone**
 - **E-mail**
+- **Whatsapp**
 
 Funcionalidades disponíveis:
 
