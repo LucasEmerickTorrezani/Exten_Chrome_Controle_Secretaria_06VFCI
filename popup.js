@@ -7,6 +7,7 @@ const TIPOS = [
   { key: 'zoom',          label: 'Zoom'           },
   { key: 'telefone',      label: 'Telefone'       },
   { key: 'email',         label: 'E-mail'         },
+  { key: 'whatsapp',      label: 'WhatsApp'       },
 ];
 
 const MESES_PT = [
@@ -127,7 +128,7 @@ function exportarCSV(todos) {
   }
 
   // Cabeçalho
-  const cabecalho = 'Data;Balcão físico;Balcão virtual;Zoom;Telefone;E-mail;Total do dia';
+  const cabecalho = 'Data;Balcão físico;Balcão virtual;Zoom;Telefone;E-mail;WhatsApp;Total do dia';
 
   // Linhas de dados
   const linhas = diasDoMes.map(data => {
@@ -139,8 +140,9 @@ function exportarCSV(todos) {
     const zm  = reg.zoom          || 0;
     const tel = reg.telefone      || 0;
     const eml = reg.email         || 0;
-    const tot = bf + bv + zm + tel + eml;
-    return `${dataFmt};${bf};${bv};${zm};${tel};${eml};${tot}`;
+    const wpp = reg.whatsapp      || 0;
+    const tot = bf + bv + zm + tel + eml + wpp;
+    return `${dataFmt};${bf};${bv};${zm};${tel};${eml};${wpp};${tot}`;
   });
 
   // BOM UTF-8 + conteúdo
