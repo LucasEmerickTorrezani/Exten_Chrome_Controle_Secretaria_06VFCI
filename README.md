@@ -22,8 +22,9 @@ Funcionalidades disponíveis:
 - Botão **−1** para corrigir lançamentos errados (não permite valores negativos).
 - Total geral do dia em destaque.
 - Resumo mensal com a soma de todos os tipos e total geral do mês.
+- Navegação entre meses (setas ◀ ▶) para consultar meses anteriores.
 - Limpeza dos dados do dia atual (com confirmação).
-- Exportação do mês atual para arquivo CSV compatível com Excel.
+- Exportação do mês selecionado para arquivo CSV compatível com Excel.
 
 ---
 

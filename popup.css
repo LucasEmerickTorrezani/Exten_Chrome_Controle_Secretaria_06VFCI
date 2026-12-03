@@ -77,6 +77,34 @@ body {
   border-bottom: 2px solid #bee3f8;
 }
 
+/* ── Navegação entre meses ───────────────────────────── */
+.secao-titulo-mes {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.btn-mes {
+  width: 24px;
+  height: 22px;
+  border: none;
+  border-radius: 4px;
+  background-color: #bee3f8;
+  color: #1a3a6b;
+  font-size: 10px;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.btn-mes:hover:not(:disabled) {
+  background-color: #90cdf4;
+}
+
+.btn-mes:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
 /* ── Cards de atendimento ────────────────────────────── */
 .cards {
   display: flex;

@@ -35,18 +35,28 @@ function getDataExibicao() {
   return `${d}/${m}/${y}`;
 }
 
-/** Retorna o prefixo do mês atual no formato YYYY-MM. */
+// Mês exibido no resumo mensal e usado na exportação (dia 1 do mês).
+// Começa no mês atual e pode ser alterado pelas setas ◀ ▶.
+const _agora = new Date();
+const mesSelecionado = new Date(_agora.getFullYear(), _agora.getMonth(), 1);
+
+/** Retorna o prefixo do mês selecionado no formato YYYY-MM. */
 function getPrefixoMes() {
-  const now = new Date();
-  const y = now.getFullYear();
-  const m = String(now.getMonth() + 1).padStart(2, '0');
+  const y = mesSelecionado.getFullYear();
+  const m = String(mesSelecionado.getMonth() + 1).padStart(2, '0');
   return `${y}-${m}`;
 }
 
-/** Retorna "Junho/2026" (mês por extenso). */
+/** Retorna "Junho/2026" (mês selecionado por extenso). */
 function getMesAnoExibicao() {
+  return `${MESES_PT[mesSelecionado.getMonth()]}/${mesSelecionado.getFullYear()}`;
+}
+
+/** Indica se o mês selecionado é o mês atual. */
+function isMesAtual() {
   const now = new Date();
-  return `${MESES_PT[now.getMonth()]}/${now.getFullYear()}`;
+  return mesSelecionado.getFullYear() === now.getFullYear() &&
+         mesSelecionado.getMonth()    === now.getMonth();
 }
 
 // ─── Registro vazio ─────────────────────────────────────────────────────────
@@ -92,6 +102,8 @@ function atualizarResumoMensal(todos) {
   });
 
   document.getElementById('mes-total').textContent = calcularTotal(totais);
+  document.getElementById('mesAno').textContent     = getMesAnoExibicao();
+  document.getElementById('btnMesProximo').disabled = isMesAtual();
 }
 
 // ─── Persistência ───────────────────────────────────────────────────────────
@@ -114,16 +126,14 @@ function salvarEAtualizar(hoje, registro, todos) {
 
 function exportarCSV(todos) {
   const prefixo = getPrefixoMes();
-  const now = new Date();
-  const anoStr = now.getFullYear();
-  const mesStr = String(now.getMonth() + 1).padStart(2, '0');
+  const [anoStr, mesStr] = prefixo.split('-');
 
   const diasDoMes = Object.keys(todos)
     .filter(d => d.startsWith(prefixo))
     .sort();
 
   if (diasDoMes.length === 0) {
-    alert('Não há dados registrados para o mês atual.');
+    alert(`Não há dados registrados para ${getMesAnoExibicao()}.`);
     return;
   }
 
@@ -165,7 +175,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Preenche data e mês na interface
   document.getElementById('dataAtual').textContent = getDataExibicao();
-  document.getElementById('mesAno').textContent    = getMesAnoExibicao();
 
   // Carrega todos os dados salvos
   chrome.storage.local.get('atendimentos', (result) => {
@@ -212,6 +221,18 @@ document.addEventListener('DOMContentLoaded', () => {
         TIPOS.forEach(t => { registro[t.key] = 0; });
         salvarEAtualizar(hoje, registro, todos);
       }
+    });
+
+    // ── Navegação entre meses ─────────────────────────────────────────
+    document.getElementById('btnMesAnterior').addEventListener('click', () => {
+      mesSelecionado.setMonth(mesSelecionado.getMonth() - 1);
+      atualizarResumoMensal(todos);
+    });
+
+    document.getElementById('btnMesProximo').addEventListener('click', () => {
+      if (isMesAtual()) return;
+      mesSelecionado.setMonth(mesSelecionado.getMonth() + 1);
+      atualizarResumoMensal(todos);
     });
 
     // ── Exportar CSV ──────────────────────────────────────────────────
